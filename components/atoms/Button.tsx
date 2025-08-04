@@ -1,24 +1,53 @@
-export interface ButtonProps {
-    children: React.ReactNode;
-    type?: 'submit' | 'button' | 'reset';
-    onClick?: () => void;
-    className?: string;
+import React from 'react';
+
+type ButtonType = 'primary' | 'social';
+
+interface BaseButtonProps {
+    text: string;
+    type?: ButtonType;
+    onClick: () => void;
+    iconLeft?: React.ReactNode;
 }
 
-export function Button({
-    children,
-    type = 'button',
+const styles: Record<ButtonType, React.CSSProperties> = {
+    primary: {
+        background: '#007bff',
+        color: '#fff',
+        border: 'none',
+        padding: '8px 16px',
+        borderRadius: 4,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8,
+        cursor: 'pointer',
+        width: '100%',
+        justifyContent: 'center',
+    },
+    social: {
+        background: '#fff',
+        color: '#333',
+        border: '1px solid #ddd',
+        padding: '8px 16px',
+        borderRadius: 4,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8,
+        cursor: 'pointer',
+        width: '100%',
+        justifyContent: 'center',
+    },
+};
+
+const BaseButton: React.FC<BaseButtonProps> = ({
+    text,
+    type = 'primary',
     onClick,
-    className = ''
-}: ButtonProps) {
-    return (
-        <button
-            type={type}
-            onClick={onClick}
-            className={`${className}`}
-        >
-            {children}
-        </button>
+    iconLeft,
+}) => (
+    <button style={styles[type]} onClick={onClick}>
+        {iconLeft && <span>{iconLeft}</span>}
+        <span>{text}</span>
+    </button>
+);
 
-    );
-}
+export default BaseButton;

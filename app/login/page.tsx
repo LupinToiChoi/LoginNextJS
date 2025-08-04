@@ -1,9 +1,9 @@
 'use client'
 
-import { LoginForm } from '@/components/molecules/loginForm';
-import { Footer } from '@/components/organisms/Footer';
-import { Sidebar } from '@/components/organisms/Sidebar';
-import { Header } from '@/components/organisms/Header';
+import { LoginForm } from '@/components/organisms/loginForm';
+import { Footer } from '@/components/atoms/Footer';
+import { Sidebar } from '@/components/atoms/Sidebar';
+import { Header } from '@/components/atoms/Header';
 
 export default function LoginPage() {
 
