@@ -25,7 +25,6 @@ export function LoginForm() {
                 <ComplexInput
                     labelProps={{
                         text: 'Email',
-                        className: 'text-left text-2xl font-bold tracking-tight text-gray-900'
                     }}
                     inputProps={{
                         id: 'email',
@@ -42,7 +41,7 @@ export function LoginForm() {
                 <ComplexInput
                     labelProps={{
                         text: 'Password',
-                        className: 'text-left text-2xl font-bold tracking-tight text-gray-900'
+
                     }}
                     inputProps={{
                         id: 'password',
@@ -61,7 +60,7 @@ export function LoginForm() {
                         <label className="relative  cursor-pointer">
                             <input type="checkbox" value="" className="peer sr-only" />
                         </label>
-                        <Label text="Remember me" htmlFor="remember" className="flex pl-2 items-center">
+                        <Label text="Remember me" htmlFor="remember">
                         </Label>
                     </div>
 
