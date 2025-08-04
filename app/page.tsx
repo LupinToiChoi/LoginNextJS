@@ -4,6 +4,7 @@ import EffectDemo from './components/EffectDemo';
 import RefCallbackDemo from './components/RefCallbackDemo';
 import ContextDemo from './components/ContextDemo';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { ReducerDemo } from './components/ReducerDemo';
 
 export default function Page() {
   return (
@@ -21,6 +22,9 @@ export default function Page() {
 
           <div className="border rounded-lg shadow">
             <ContextDemo />
+          </div>
+          <div>
+            <ReducerDemo />
           </div>
         </div>
       </div>
