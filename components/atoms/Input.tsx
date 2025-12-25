@@ -1,15 +1,29 @@
-interface InputProps {
+export interface InputProps {
     id: string;
     name: string;
-    type: 'text' | 'email' | 'password';
+    type: 'text';
     autoComplete?: string;
     value: string;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-    className: string;
     required: boolean;
     label?: string;
     backgroundColor?: string;
 }
+const types: Record<InputProps['type'], React.CSSProperties> = {
+    text: {
+        color: '#333',
+        border: '1px solid #ddd',
+        padding: '8px 16px',
+        borderRadius: 4,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8,
+        cursor: 'pointer',
+        width: '100%',
+        justifyContent: 'center',
+        backgroundColor: '#a69f9fff',
+    },
+};
 export function Input({
     id,
     name,
@@ -17,10 +31,8 @@ export function Input({
     autoComplete,
     value = '',
     onChange,
-    className = '',
     required = false,
-    label,
-    backgroundColor
+    label
 }: InputProps
 ) {
     return (
@@ -31,10 +43,9 @@ export function Input({
             autoComplete={autoComplete}
             value={value}
             onChange={onChange}
-            className={className}
             required={required}
             aria-label={label}
-            style={{ backgroundColor }}
+            style={types[type]}
         />
     );
 }
